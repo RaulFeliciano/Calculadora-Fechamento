@@ -1,0 +1,185 @@
+/* =========================
+   ESTILO GERAL (TELA)
+   ========================= */
+   * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #121212; /* Fundo bem escuro */
+    color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+}
+
+.calculadora {
+    background: #1e1e1e;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+h2, h3 {
+    text-align: center;
+    color: #fff;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px;
+    color: #bbb;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    background: #2a2a2a;
+    color: #fff;
+    outline: none;
+}
+
+input:focus {
+    border-color: #4CAF50;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 10px;
+}
+
+.btn:active { transform: scale(0.98); }
+
+.btn { background: #4CAF50; color: white; } /* Verde para adicionar */
+.btn-desconto { background: #ff9800; color: white; } /* Laranja para desconto */
+.btn-final { background: #2196F3; color: white; margin-top: 10px; } /* Azul para imprimir */
+.limpar { background: #f44336; color: white; } /* Vermelho para reset */
+
+hr {
+    border: 0;
+    border-top: 1px solid #333;
+    margin: 20px 0;
+}
+
+.resumo-tela ul {
+    list-style: none;
+    padding: 0;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.resumo-tela li {
+    background: #252525;
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+#totalFinal {
+    text-align: right;
+    font-size: 18px;
+    margin-top: 15px;
+    color: #4CAF50;
+}
+
+/* =========================
+   ESTILO DE IMPRESSÃO (BOBINA 58MM)
+   ========================= */
+   @media print {
+    @page {
+        size: 58mm auto;
+        margin: 0;
+    }
+
+    html, body {
+        background-color: #fff !important;
+        color: #000 !important;
+        width: 58mm;
+        margin: 0;
+        padding: 0;
+        /* Força o navegador a renderizar o preto de forma mais nítida */
+        -webkit-font-smoothing: none;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    #print-area {
+        display: block !important;
+        width: 100%;
+        padding: 1mm; /* Reduzi um pouco para ganhar espaço lateral */
+        position: static;
+        visibility: visible;
+    }
+
+    /* Estilo Global de Texto */
+    #print-area * {
+        visibility: visible;
+        color: #000 !important;
+        /* Fontes sem serifa costumam ser mais legíveis em tamanhos pequenos */
+        font-family: Arial, Helvetica, sans-serif; 
+        font-weight: 900 !important; /* Força o máximo de negrito */
+        line-height: 1.2;
+    }
+
+    #print-area h2 {
+        font-size: 20px; /* Aumentado */
+        border-bottom: 3px solid #000; /* Linha mais grossa */
+        margin-bottom: 8px;
+        text-align: center;
+        text-transform: uppercase;
+    }
+
+    .item-impresso {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px dashed #000; /* Tracejado para economizar mas manter divisão */
+        padding: 4px 0; /* Mais espaçamento para não embolar */
+        font-size: 14px; /* Aumentado de 12px */
+    }
+
+    .total-impresso {
+        margin-top: 12px;
+        border-top: 3px solid #000; /* Linha de total bem forte */
+        font-size: 18px; /* Destaque para o valor final */
+        display: flex;
+        justify-content: space-between;
+        padding-top: 8px;
+    }
+
+    .data-impresso {
+        font-size: 12px; /* Aumentado de 10px */
+        text-align: center;
+        margin-bottom: 8px;
+        font-weight: normal !important; /* Data não precisa ser tão grossa */
+    }
+}
+
+/* Esconder área de impressão na tela */
+#print-area {
+    display: none;
+}

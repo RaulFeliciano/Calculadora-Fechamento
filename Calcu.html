@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Vendas com Desconto</title>
+    <link rel="icon" href="imgcalcu.png" type="image/x-icon">
+    <link rel="stylesheet" href="Calcu.css">
+</head>
+<body>
+
+    <div class="container no-print">
+        <div class="calculadora">
+            <h2>Nova Venda</h2>
+
+            <div class="sessao-input">
+                <label for="itemNome">Item (Nome ou Nº):</label>
+                <input type="text" id="itemNome" placeholder="Ex: Produto A ou 001">
+                
+                <label for="itemValor">Valor do Item (R$):</label>
+                <input type="number" id="itemValor" step="0.01" placeholder="0,00">
+                
+                <button class="btn" onclick="adicionarItem()">Adicionar Item</button>
+            </div>
+
+            <hr>
+
+            <div class="sessao-input">
+                <h3>Descontos</h3>
+                <label for="descontoNome">Motivo do Desconto:</label>
+                <input type="text" id="descontoNome" placeholder="Ex: Fidelidade ou Promoção">
+                
+                <label for="descontoValor">Valor do Desconto (R$):</label>
+                <input type="number" id="descontoValor" step="0.01" placeholder="0,00">
+                
+                <button class="btn btn-desconto" onclick="adicionarDesconto()">Aplicar Desconto</button>
+            </div>
+
+            <hr>
+
+            <div class="resumo-tela">
+                <h3>Resumo da Venda</h3>
+                <ul id="listaVenda">
+                    </ul>
+                <div id="totalFinal">
+                    <strong>Total: R$ 0,00</strong>
+                </div>
+            </div>
+
+            <button class="btn btn-final" onclick="imprimirCupom()">Finalizar e Imprimir</button>
+            <button class="btn limpar" onclick="limparTudo()">Nova Venda</button>
+        </div>
+    </div>
+
+    <div id="print-area">
+        </div>
+
+    <script src="Calcu.js"></script>
+</body>
+</html>
